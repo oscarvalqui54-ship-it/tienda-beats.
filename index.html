@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.O. Beats | Premium Sounds</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">V.O. BEATS</div>
+            <ul>
+                <li><a href="#productos">Sonidos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Eleva tus producciones</h1>
+        <p>Drum kits, Leads, Arpegios y beats diseñados para sonar profesional.</p>
+        <button class="cta-btn">Explorar Catálogo</button>
+    </section>
+
+    <section id="productos" class="productos">
+        <h2>Nuestros sonidos</h2>
+        <div class="grid-productos">
+            <div class="card">
+                <img src="img/guitar.jpg" alt="guitar">
+            
+                <h3>Mellow Guitar</h3>
+                 <p><button class="btn-preview" onclick="playAudio('sonidos/ODDBN_Mellow_Guitar_Loop_121_Em.wav')">
+                    </span> ESCUCHAR
+                    </button></p>
+                <p>sonido clasico y envolvente.</p>
+                <span class="precio">S/ 15.00</span>
+            </div>
+
+            <div class="card">
+                <img src="img/piano.jpg" alt="melodics">
+                <h3>Piano Melodic</h3>
+                 <p><button class="btn-preview" onclick="playAudio('sonidos/UPP_95_DsosMin_Piano_17.wav')">
+                    </span> ESCUCHAR
+                    </button></p>
+                <p>Piano melódico y melancolico..</p>
+                <span class="precio">S/ 20.00</span>
+            </div>
+
+            <div class="card">
+                <img src="img/beat.jpg" alt="beat completo">
+                <h3>Fast Blue</h3>
+            
+                <p><button class="btn-preview" onclick="playAudio('sonidos/FastBlue140Bpm_Cm.wav')">
+                    </span> ESCUCHAR
+                    </button></p>
+                <p>beat completo para proyectos.</p>
+                <span class="precio">S/ 35.00</span>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 V.O. Beats - Lima, Perú</p>
+    </footer>
+<script>
+    let currentAudio = null; // Variable para que no se traslapen los sonidos
+
+   function playAudio(file) {
+    console.log("Intentando reproducir: " + file); // Esto saldrá en la consola F12
+
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    currentAudio = new Audio(file);
+    
+    currentAudio.play()
+        .then(() => console.log("Reproduciendo con éxito!"))
+        .catch(error => {
+            console.error("Error al reproducir:", error);
+            alert("No se encontró el archivo en: " + file);
+        });
+}
+</script>
+</body>
+</html>

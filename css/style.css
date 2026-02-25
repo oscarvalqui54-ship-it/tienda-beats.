@@ -1,0 +1,100 @@
+body {
+       font-family: "Orbitron", sans-serif; 
+    background-color: #0A0A0A; /* Fondo oscuro */
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #1f1f1f;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.logo { font-weight: bold; font-size: 1.5rem; color: #FF003C; }
+
+ul { list-style: none; display: flex; gap: 20px; }
+
+a { color: #FF003C; text-decoration: none; }
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1200x400');
+    background-size: cover;
+}
+
+.grid-productos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.card {
+background: #0A0A0A; /* Negro profundo */
+    border: 2px solid #D4AF37; /* Borde dorado/cromo */
+    padding: 20px;
+    border-radius: 5px; /* Bordes más rectos, estilo retro */
+    text-align: center;
+    transition: 0.5s ease;
+    animation: pulso-neon 3s infinite; /* Aquí activamos el brillo */
+   
+}
+
+.card:hover { transform: translateY(-10px); /* La tarjeta sube un poquito */
+    border-color: #00F3FF; /* Cambia a azul neón al pasar el mouse */
+    animation: none; /* Detenemos el pulso para que el brillo sea estático al tocarla */
+    box-shadow: 0 0 30px #00F3FF;}
+
+.cta-btn {
+    background: linear-gradient(45deg, #D4AF37, #FFF5B7, #D4AF37);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+
+}
+@keyframes pulso-neon {
+    0% { box-shadow: 0 0 5px #FF003C; }
+    50% { box-shadow: 0 0 20px #FF003C; }
+    100% { box-shadow: 0 0 5px #FF003C; }
+}
+
+.card {
+    animation: pulso-neon 3s infinite; /* Aplica la animación */
+}
+.btn-preview {
+    background: linear-gradient(45deg, #D4AF37, #F1D592, #D4AF37); /* Gradiente dorado */
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.btn-preview:active {
+    transform: scale(0.95); /* Efecto de que se hunde al presionarlo */
+}
+.card img {
+    width: 100%;            /* Ocupa todo el ancho de la tarjeta */
+    height: 200px;          /* Altura fija para que todas las cards midan lo mismo */
+    object-fit: cover;      /* Ajusta la imagen sin deformarla */
+    border-radius: 4px;     /* Opcional: un toque sutil en las esquinas */
+    border-bottom: 2px solid #D4AF37; /* Línea dorada divisoria */
+    margin-bottom: 15px;
+}
+
